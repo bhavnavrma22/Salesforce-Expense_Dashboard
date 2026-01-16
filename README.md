@@ -29,7 +29,8 @@ Flow --> LWC --> Apex --> SOQL --> Chart.js --> UI
 
 📌 Donut Chart Example:
 
-<img width="1901" height="1079" alt="image" src="https://github.com/user-attachments/assets/05871879-b51a-4156-91ca-58fbc297ed3b" />
+<img width="1919" height="1017" alt="image" src="https://github.com/user-attachments/assets/e6ca7801-d05a-4e19-8aa9-9130d908ba2a" />
+
 
 
 📂 Code Modules
