@@ -1,18 +1,75 @@
-# Salesforce DX Project: Next Steps
+📊 Salesforce Expense Dashboard
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+A Salesforce project that visualizes expense data using Flow, Lightning Web Components (LWC), Apex, and Chart.js.
 
-## How Do You Plan to Deploy Your Changes?
+This dashboard allows users to filter expenses by date range and view category-wise summary in a dynamic donut chart.
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+🚀 Features
 
-## Configure Your Salesforce DX Project
+✔ Add & Track Expenses
+✔ Filter by Start and End Date
+✔ Dynamic Donut Chart using Chart.js
+✔ Powered by Apex SOQL aggregation
+✔ Integrated with Salesforce Flow
+✔ LWC for UI visualization
+✔ Works on Experience Cloud / Internal app
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+🧩 Tech Stack
+Layer	Technology
+UI	Lightning Web Components (LWC)
+Flow	Screen Flow
+Backend	Apex (SOQL + Aggregates)
+Data Model	Custom Object
+Visualization	Chart.js
+Org	Salesforce DX
+🛠 Architecture
+Flow --> LWC --> Apex --> SOQL --> Chart.js --> UI
 
-## Read All About It
+📈 Demo Preview
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+📌 Donut Chart Example:
+
+<img width="1901" height="1079" alt="image" src="https://github.com/user-attachments/assets/05871879-b51a-4156-91ca-58fbc297ed3b" />
+
+
+📂 Code Modules
+force-app/main/default/classes
+   └── ExpenseController.cls
+
+force-app/main/default/lwc/expensesChartjs
+   ├── expensesChartjs.js
+   ├── expensesChartjs.html
+   ├── expensesChartjs.js-meta.xml
+
+🗄 SOQL Logic (Apex)
+
+Aggregates expenses:
+
+SELECT Expense_Type__c, SUM(Expense_Amount__c)
+FROM Expense__c
+WHERE Expense_Date__c >= :startDate
+AND Expense_Date__c <= :endDate
+GROUP BY Expense_Type__c
+
+🧪 Future Enhancements
+
+📍 Add monthly trend graph
+📍 Export to CSV
+📍 Support mobile form factor
+📍 Add filters by category
+
+📘 Setup Instructions
+
+Clone repo
+
+Authorize Salesforce ORG
+
+Deploy using SFDX
+
+Add custom object Expense__c
+
+Run Flow “Expense Summary”
+
+👤 Author
+
+Bhavana Verma
